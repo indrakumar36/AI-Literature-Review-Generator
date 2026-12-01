@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Upload Research Papers{% endblock %}
+{% block page_heading %}Upload Research Papers{% endblock %}
+{% block page_subheading %}Drag and drop multiple academic PDFs to execute the 10-step NLP literature pipeline{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="saas-card p-4">
+            <h6 class="fw-bold mb-3">PDF Batch Upload</h6>
+            <div id="pdfDropzone" class="upload-dropzone mb-3">
+                <div class="upload-dropzone-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+                <h5 class="fw-bold text-dark">Drop Research PDFs Here</h5>
+                <p class="text-muted small mb-2">or click to browse multiple PDF files (up to 25 PDFs, 50 MB total)</p>
+                <span class="badge bg-primary-subtle text-primary">Validated via PDF Header & PyMuPDF/pdfplumber</span>
+                <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple class="d-none">
+            </div>
+
+            <div class="mb-3">
+                <div class="fw-semibold small text-dark mb-2">Queued Files</div>
+                <div id="selectedQueueList" class="p-3 bg-light rounded-3"></div>
+            </div>
+
+            <div id="analysisProgressBox" class="d-none mb-3 p-3 border rounded-3 bg-light">
+                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span>AI Pipeline Execution</span>
+                    <span id="analysisProgressText">Initializing...</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div id="analysisProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <button id="startAnalysisBtn" class="btn btn-primary w-100 py-2 fw-semibold" disabled>
+                <i class="bi bi-play-circle me-2"></i>Run NLP Extraction & Generate Literature Review
+            </button>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="saas-card p-4 h-100">
+            <h6 class="fw-bold mb-3">Synthesis & Pipeline Options</h6>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Custom Literature Review Title (Optional)</label>
+                <input id="uploadCustomTitle" type="text" class="form-control" placeholder="Auto-generated from primary themes if blank">
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Research Focus / Domain Scope (Optional)</label>
+                <input id="uploadFocus" type="text" class="form-control" placeholder="e.g., Clinical NLP, Transformer efficiency, Medical imaging">
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Reference Citation Style</label>
+                <select id="uploadCitationStyle" class="form-select">
+                    <option value="APA" selected>APA Style</option>
+                    <option value="IEEE">IEEE Style</option>
+                </select>
+            </div>
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="uploadUseLlm">
+                <label class="form-check-label small" for="uploadUseLlm">
+                    Enable Optional External LLM Synthesis (uses local NLP fallback automatically if no API key is set)
+                </label>
+            </div>
+            <div class="alert alert-light border small mb-0">
+                <strong>Zero-Fabrication Guardrail:</strong> All metadata, summaries, themes, and gaps are derived strictly from your uploaded PDFs. Missing authors, years, or venues are transparently flagged.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="saas-card p-4">
+            <h6 class="fw-bold mb-3">Uploaded Research Paper Inventory</h6>
+            <div id="uploadedPapersContainer"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

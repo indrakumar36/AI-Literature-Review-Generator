@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Research Overview Dashboard{% endblock %}
+{% block page_subheading %}Real-time corpus KPIs, theme prevalence, publication timeline, and quick actions{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">Papers</span>
+                <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-file-earmark-pdf"></i></div>
+            </div>
+            <div id="kpiPapers" class="kpi-value">0</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">Themes</span>
+                <div class="kpi-icon bg-info-subtle text-info"><i class="bi bi-diagram-3"></i></div>
+            </div>
+            <div id="kpiThemes" class="kpi-value">0</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">Gaps Found</span>
+                <div class="kpi-icon bg-warning-subtle text-warning"><i class="bi bi-exclamation-diamond"></i></div>
+            </div>
+            <div id="kpiGaps" class="kpi-value">0</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">Quality Score</span>
+                <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-patch-check"></i></div>
+            </div>
+            <div id="kpiScore" class="kpi-value">—</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">References</span>
+                <div class="kpi-icon bg-secondary-subtle text-secondary"><i class="bi bi-bookmarks"></i></div>
+            </div>
+            <div id="kpiRefs" class="kpi-value">0</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-2">
+        <div class="saas-card kpi-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="kpi-label">Year Span</span>
+                <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-calendar-range"></i></div>
+            </div>
+            <div id="kpiYearSpan" class="kpi-value" style="font-size: 1.25rem;">—</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Extracted Research Themes</h6>
+                <a href="/themes" class="small text-decoration-none">Explore Themes <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="chart-wrapper"><canvas id="dashThemeChart"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Publication Year Trend</h6>
+                <a href="/citations" class="small text-decoration-none">Citation Analytics <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="chart-wrapper"><canvas id="dashTrendChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="saas-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h6 class="fw-bold mb-0">Analyzed Research Papers</h6>
+        <div class="d-flex gap-2">
+            <a href="/review" class="btn btn-sm btn-outline-primary"><i class="bi bi-journal-text me-1"></i>Preview Literature Review</a>
+            <a href="/reports" class="btn btn-sm btn-primary"><i class="bi bi-download me-1"></i>Export PDF / DOCX</a>
+        </div>
+    </div>
+    <div id="dashboardPaperList"></div>
+</div>
+{% endblock %}

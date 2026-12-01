@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block page_heading %}About Project — {{ task_id }}{% endblock %}
+{% block page_subheading %}{{ organization }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="saas-card p-4 mb-4">
+            <span class="badge bg-primary mb-2">Task ID: {{ task_id }}</span>
+            <h4 class="fw-bold text-dark">{{ app_name }}</h4>
+            <p class="text-muted">
+                Developed as part of the <strong>Data Alcott Systems AI &amp; Data Science Internship</strong>, this application
+                automates multi-paper academic synthesis using an explainable local NLP pipeline with optional Generative AI support.
+            </p>
+            <h6 class="fw-bold mt-4 mb-2">System Processing Architecture</h6>
+            <div class="p-3 bg-light rounded-3 border">
+                <pre class="mermaid mb-0">
+flowchart LR
+    A["Multi-PDF Upload"] --> B["PDF Extractor (PyMuPDF + pdfplumber)"]
+    B --> C["NLP Preprocessing (NLTK / Regex)"]
+    C --> D["TextRank Summarizer"]
+    C --> E["TF-IDF Keyword Extractor"]
+    E --> F["NMF Theme & LSA Similarity"]
+    B --> G["Citation & Metadata Auditor"]
+    F --> H["Evidence-Based Research Gap Engine"]
+    G --> H
+    D --> I["12-Section Literature Synthesizer"]
+    H --> I
+    I --> J["Report Exporter (PDF / DOCX / MD)"]
+                </pre>
+            </div>
+        </div>
+
+        <div class="saas-card p-4">
+            <h6 class="fw-bold mb-3">Explainable AI &amp; Anti-Hallucination Principles</h6>
+            <ul class="mb-0">
+                <li class="mb-2"><strong>Strict Provenance:</strong> Paper titles, authors, years, venues, and reference counts are extracted directly from the uploaded PDFs; missing fields are explicitly marked rather than invented.</li>
+                <li class="mb-2"><strong>Evidence vs. Interpretation:</strong> Generated sections clearly distinguish verbatim extracted findings from analytical NLP synthesis.</li>
+                <li><strong>Offline Reliability:</strong> Runs 100% locally via TextRank, TF-IDF, NMF, LSA, and ReportLab/python-docx, while supporting optional Transformers or OpenAI/Gemini enhancement when configured.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="saas-card p-4 mb-4">
+            <h6 class="fw-bold mb-3">Technology Stack</h6>
+            <div class="small">
+                <div class="mb-2"><strong>Backend:</strong> Python, Flask, Pandas, NetworkX</div>
+                <div class="mb-2"><strong>PDF Parsing:</strong> PyMuPDF, pdfplumber</div>
+                <div class="mb-2"><strong>NLP / ML:</strong> NLTK, Scikit-learn (TF-IDF, NMF, SVD), Optional Transformers / LLM</div>
+                <div class="mb-2"><strong>Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js</div>
+                <div><strong>Storage &amp; Export:</strong> JSON state, ReportLab (PDF), python-docx (DOCX)</div>
+            </div>
+        </div>
+        <div class="saas-card p-4">
+            <h6 class="fw-bold mb-2">12 Required Review Sections</h6>
+            <ol class="small text-muted mb-0">
+                <li>Title</li>
+                <li>Abstract</li>
+                <li>Introduction</li>
+                <li>Research Background</li>
+                <li>Summary of Reviewed Papers</li>
+                <li>Comparative Analysis</li>
+                <li>Key Research Themes</li>
+                <li>Citation Analysis</li>
+                <li>Research Gaps</li>
+                <li>Future Research Directions</li>
+                <li>Conclusion</li>
+                <li>References</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+{% endblock %}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ app_name }}{% endblock %} | {{ task_id }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body data-page="{{ active_page }}">
+
+<div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="appSidebar" class="sidebar">
+        <div class="sidebar-brand d-flex align-items-center gap-3">
+            <div class="brand-badge"><i class="bi bi-cpu-fill"></i></div>
+            <div>
+                <div class="fw-bold text-white" style="font-size: 0.95rem; line-height: 1.2;">LitReview AI</div>
+                <div class="text-info" style="font-size: 0.72rem; letter-spacing: 0.04em;">{{ task_id }} • Research Suite</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Workspace</div>
+            <a href="/" class="sidebar-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+            <a href="/upload" class="sidebar-link {% if active_page == 'upload' %}active{% endif %}">
+                <i class="bi bi-cloud-arrow-up"></i><span>Upload Research Papers</span>
+            </a>
+
+            <div class="nav-section-label">NLP Analytics</div>
+            <a href="/papers" class="sidebar-link {% if active_page == 'papers' %}active{% endif %}">
+                <i class="bi bi-file-earmark-text"></i><span>Paper Analysis</span>
+            </a>
+            <a href="/themes" class="sidebar-link {% if active_page == 'themes' %}active{% endif %}">
+                <i class="bi bi-diagram-3"></i><span>Theme Extraction</span>
+            </a>
+            <a href="/citations" class="sidebar-link {% if active_page == 'citations' %}active{% endif %}">
+                <i class="bi bi-bar-chart-line"></i><span>Citation Analytics</span>
+            </a>
+            <a href="/gaps" class="sidebar-link {% if active_page == 'gaps' %}active{% endif %}">
+                <i class="bi bi-search-heart"></i><span>Research Gap Analysis</span>
+            </a>
+
+            <div class="nav-section-label">Synthesis & Export</div>
+            <a href="/review" class="sidebar-link {% if active_page == 'review' %}active{% endif %}">
+                <i class="bi bi-journal-richtext"></i><span>Literature Review</span>
+            </a>
+            <a href="/reports" class="sidebar-link {% if active_page == 'reports' %}active{% endif %}">
+                <i class="bi bi-file-earmark-arrow-down"></i><span>Reports & Downloads</span>
+            </a>
+
+            <div class="nav-section-label">Documentation</div>
+            <a href="/about" class="sidebar-link {% if active_page == 'about' %}active{% endif %}">
+                <i class="bi bi-info-circle"></i><span>About Project</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="fw-semibold text-white-50">Data Alcott Systems</div>
+            <div>AI & Data Science Internship</div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+        <header class="topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button id="sidebarToggleBtn" class="btn btn-sm btn-outline-secondary d-lg-none">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 class="h5 fw-bold mb-0 text-dark">{% block page_heading %}Dashboard{% endblock %}</h1>
+                    <div class="small text-muted">{% block page_subheading %}Explainable NLP Multi-Paper Synthesis{% endblock %}</div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span id="topbarPaperCount" class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">0 Papers Loaded</span>
+                <span id="topbarQualityScore" class="badge rounded-pill bg-light text-dark border px-3 py-2">No Review Yet</span>
+                <a href="/upload" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Upload PDFs</a>
+                <button class="btn btn-sm btn-outline-danger" onclick="clearWorkspace()" title="Clear Workspace">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+<!-- Toast Notifications -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

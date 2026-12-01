@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Literature Review Generator{% endblock %}
+{% block page_heading %}Comprehensive Literature Review Generator{% endblock %}
+{% block page_subheading %}12-section structured synthesis with quality rubric scoring and PDF/Word export{% endblock %}
+
+{% block content %}
+<div class="saas-card p-4 mb-4">
+    <h6 class="fw-bold mb-3">Customize & Regenerate Review</h6>
+    <form onsubmit="handleReviewRegenerate(event)" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Custom Title</label>
+            <input id="revCustomTitle" type="text" class="form-control" placeholder="Leave blank for auto theme title">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold">Research Focus</label>
+            <input id="revFocus" type="text" class="form-control" placeholder="Optional domain emphasis">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Citation Style</label>
+            <select id="revCitationStyle" class="form-select">
+                <option value="APA">APA</option>
+                <option value="IEEE">IEEE</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-center justify-content-between gap-2">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="revUseLlm">
+                <label class="form-check-label small" for="revUseLlm">Optional LLM</label>
+            </div>
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-arrow-repeat me-1"></i>Regenerate</button>
+        </div>
+    </form>
+</div>
+
+<div id="reviewPreviewContainer"></div>
+{% endblock %}
